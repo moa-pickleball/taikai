@@ -21,6 +21,7 @@
   var BAD_LINK = 'リンクが正しくありません。メールのリンクをもう一度開いてください';
   var token = parseToken(root.location.hash);
   var api = null;
+  var mine = null;   // この端末で申し込んだ内容（my-entries.js）。開けた申し込みを覚え、キャンセル済み・無効なリンクは忘れる
   var sending = false;
   var opener = null;
 
@@ -130,10 +131,17 @@
     });
   }
 
+  // 開けた申し込みを、大会ページの入口のために覚える（パソコンで申し込み、スマホでメールを開いた人も、スマホで覚えられる）
+  function keep(e) {
+    if (!mine) return;
+    if (root.MyEntries.keepFor(e.status)) mine.remember({ t: token, no: e.no, cat: e.categoryName });
+    else mine.forget(token);
+  }
+
   function load(note) {
     return api.post({ action: 'my', token: token }).then(function (res) {
-      if (res && res.ok && res.entry) { render(res.entry, note); return; }
-      if (res && res.code === 'notFound') { message('確認できません', BAD_LINK, false, true); return; }
+      if (res && res.ok && res.entry) { render(res.entry, note); keep(res.entry); return; }
+      if (res && res.code === 'notFound') { if (mine) mine.forget(token); message('確認できません', BAD_LINK, false, true); return; }
       throw new Error('bad');
     }).catch(function () {
       message('読み込めませんでした', '申し込み内容を読み込めませんでした。通信状況を確認して、もう一度お試しください。', true);
@@ -159,6 +167,7 @@
       return;
     }
     if (!token) { message('確認できません', BAD_LINK, false, true); return; }
+    if (root.MyEntries) { try { mine = root.MyEntries.create(root.localStorage, CFG.API_URL); } catch (e) { mine = root.MyEntries.create(null, CFG.API_URL); } }
     api = root.ApiClient.create({
       url: CFG.API_URL,
       fetch: function (u, o) { return root.fetch(u, o); },

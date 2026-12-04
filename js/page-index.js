@@ -30,6 +30,7 @@
   var sending = false;
   var lastAttempt = null;     // 通信が最後まで通らなかった送信（同じ内容なら requestId を使い回す）
   var api = null;
+  var mine = null;            // この端末で申し込んだ内容（my-entries.js）。読めない端末・ファイルが無いときは null
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -105,6 +106,10 @@
     return '<div class="cat"><div class="cat-head"><div><div class="cat-name">' + esc(c.name) + '</div><div class="cat-sub">' + sub + '</div></div>' + chip + '</div>' + bar + '</div>';
   }
 
+  // 申し込み済みの人への案内（2026-12-04 なおきさん決定）：この端末で申し込んだ内容があれば確認ページへの入口、無ければ案内の1行。状態は出さない
+  // my-entries.js が読めていないとき（上げ忘れなど）は何も出さない
+  function mineHtml() { return root.MyEntries ? root.MyEntries.html(mine ? mine.list() : []) : ''; }
+
   function renderEvent() {
     var t = data.tournament, s = summary(), next = nextOpen(s.before), banner, note = '', btn, i;
     if (s.open.length) {
@@ -140,7 +145,7 @@
       '<div class="event-grid"><ul class="meta"><li>日時：' + esc(dateText(t.date)) + '</li>' +
       (t.venue ? '<li>会場：' + esc(t.venue) + '</li>' : '') +
       '<li>参加費：' + yen(t.fee) + '／組（当日、現金でお支払いください）</li></ul>' +
-      notices + banner + btnTop + '<div class="cats"><h2>カテゴリと' + (s.open.length ? '残り枠' : '定員') + '</h2>' + cats + '</div>' + note + btnMain + '</div>';
+      notices + mineHtml() + banner + btnTop + '<div class="cats"><h2>カテゴリと' + (s.open.length ? '残り枠' : '定員') + '</h2>' + cats + '</div>' + note + btnMain + '</div>';
     [].forEach.call(doc.querySelectorAll('#event-body .js-go'), function (go) { go.addEventListener('click', showForm); });
     lastPhases = phasesSig();
   }
@@ -300,6 +305,7 @@
     var cat = findCat(input.categoryId), wait = res.status === 'キャンセル待ち';
     var site = String(CFG.SITE_URL || '').replace(/\/+$/, '');
     var link = site + '/my.html#t=' + encodeURIComponent(res.token);
+    if (mine) mine.remember({ t: res.token, no: res.no, cat: cat ? cat.name + (cat.session ? '（' + cat.session + '）' : '') : '' });
     var head = wait
       ? '<div class="big-status wait"><div class="t">キャンセル待ちで受け付けました</div>' + (res.position ? '<div class="t">' + res.position + '番目です</div>' : '') + '</div>'
       : '<div class="big-status ok"><div class="t">エントリーが確定しました</div><div>ご応募ありがとうございます</div></div>';
@@ -411,6 +417,8 @@
       '<div class="sk sk-h"></div><div class="sk sk-l" style="width:45%"></div><div class="sk sk-l" style="width:70%"></div><div class="sk sk-l" style="width:60%"></div>' +
       '<div class="sk sk-b"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>';
     show('v-message');
+    // localStorage に触れただけで例外になる端末があるので、必ず try の中で取る
+    if (root.MyEntries) { try { mine = root.MyEntries.create(root.localStorage, CFG.API_URL); } catch (e) { mine = root.MyEntries.create(null, CFG.API_URL); } }
     api = root.ApiClient.create({
       url: CFG.API_URL,
       fetch: function (u, o) { return root.fetch(u, o); },
