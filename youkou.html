@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2027年3月27日(土)開催、ピックルボール東海地区交流大会 Vol.3 犬山オープンの大会要項です。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="もあピックルボール">
+<meta property="og:title" content="大会要項｜ピックルボール東海地区交流大会 Vol.3 犬山オープン">
+<meta property="og:description" content="2027年3月27日(土)開催、ピックルボール東海地区交流大会 Vol.3 犬山オープンの大会要項です。">
+<meta property="og:url" content="https://moa-pickleball.github.io/taikai/youkou.html">
+<meta property="og:image" content="https://moa-pickleball.github.io/taikai/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>東海地区交流大会 Vol.3｜大会要項</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<!-- 要項ページだけで使う見た目。style.css を上げ直さなくて済むよう、このファイルの中に置く -->
+<style>
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 概要の4項目（日時・会場・参加費・エントリー） */
+.yk-facts{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+@media (min-width:560px){.yk-facts{grid-template-columns:1fr 1fr}}
+.yk-facts li{background:var(--tint);border-radius:12px;padding:10px 12px;line-height:1.5}
+.yk-facts .k{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.yk-facts .v{display:block;font-size:17px;font-weight:700}
+.yk-facts .s{display:block;font-size:14px;color:var(--muted)}
+/* まだ決まっていないところの印 */
+.tbd{display:inline-block;font-size:13px;font-weight:700;line-height:1.6;border-radius:99px;padding:0 10px;background:var(--gray-bg);color:var(--muted);white-space:nowrap;vertical-align:1px}
+/* 目次：画面の上に貼りつき、横にすべらせて選ぶ */
+.yk-toc{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 -16px 12px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.yk-toc ul{display:flex;gap:8px;margin:0;padding:0 0 2px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.yk-toc ul::-webkit-scrollbar{display:none}
+.yk-toc a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid var(--pill-border);color:var(--accent);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.yk-toc a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.yk-toc a:focus-visible{outline:3px solid var(--focus)}
+.frame[id]{scroll-margin-top:68px}
+.frame>h2:first-child{margin-top:0}
+/* 「項目名：中身」の並び */
+.yk-dl{margin:0}
+.yk-dl dt{font-weight:700;font-size:15px;color:var(--muted);margin:12px 0 0}
+.yk-dl dt:first-child{margin-top:0}
+.yk-dl dd{margin:2px 0 0}
+.yk-list{margin:8px 0;padding-left:1.3em}
+.yk-list li{margin:4px 0}
+.yk-note{font-size:14px;color:var(--muted);margin:6px 0}
+/* カテゴリの表 */
+/* style.css の表（管理画面用：横幅 560px 以上・折り返さない・灰色の見出し）を、ここでは打ち消す */
+.yk-cats{width:100%;min-width:0;border-collapse:collapse;margin:10px 0;font-size:15px;background:none}
+.yk-cats th,.yk-cats td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top;white-space:normal}
+.yk-cats th{font-size:13px;color:var(--muted);font-weight:700;background:none;border-bottom:1px solid var(--line)}
+.yk-cats td:last-child,.yk-cats th:last-child{text-align:right;white-space:nowrap}
+.yk-cats tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--line)}
+.yk-btn-sub{margin-top:10px}
+/* 印刷したときだけ出す、エントリーページの URL（印刷ではボタンを出さないため） */
+.yk-url{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
+.yk-url a{color:var(--accent);white-space:nowrap}
+/* 名前などを途中で折らない。日本語は文節で折り返す（対応しているブラウザだけ） */
+.wrap{overflow-wrap:break-word;word-break:auto-phrase}
+.nw{white-space:nowrap}
+.yk-print-only{display:none}
+.yk-foot{text-align:center;font-size:13px;color:var(--muted);margin:24px 0 8px}
+/* 印刷・PDF にするとき：帯の飾り・目次・ボタンは出さず、箱の影もなくす */
+@media print{
+  body{background:#fff;font-size:12pt}
+  .site-head::before,.site-head::after,.yk-toc,.btn,.yk-print{display:none!important}
+  .yk-print-only{display:block}
+  .yk-url{text-align:left}
+  .site-head{background:none;color:#000;border-bottom:2px solid #000}
+  .site-brand{color:#000}
+  .frame{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  .ev-hero::before,.ev-hero::after{display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="site-head-in"><span class="site-brand">もあピックルボール</span><span class="site-name">大会要項</span></div></header>
+<div class="wrap">
+
+<section class="frame">
+  <div class="ev-hero">
+    <p class="muted" style="margin:0">ピックルボール 東海地区交流大会</p>
+    <h1>Vol.3 犬山オープン</h1>
+  </div>
+  <ul class="yk-facts">
+    <li><span class="k">日時</span><span class="v">2027年3月27日(土)</span><span class="s">9:00〜21:00</span></li>
+    <li><span class="k">会場</span><span class="v">エナジーサポートアリーナ</span><span class="s">犬山市体育館</span></li>
+    <li><span class="k">参加費</span><span class="v">2,000円 / 人</span><span class="s">当日受付で現金</span></li>
+    <li><span class="k">エントリー</span><span class="v">2/6(土) 21:00 〜 3/13(土) 21:00</span><span class="s">先着順。定員になり次第キャンセル待ち</span></li>
+  </ul>
+  <a class="btn btn-2l disabled yk-entry" aria-disabled="true" style="margin-top:16px"><span>エントリーページへ</span><span class="btn-note">2/6(土) 21:00 から押せます</span></a>
+  <p class="yk-url yk-print-only">エントリーページ：<a href="./">moa-pickleball.github.io/taikai/</a></p>
+</section>
+
+<nav class="yk-toc" aria-label="要項の目次">
+  <ul>
+    <li><a href="#about">大会について</a></li>
+    <li><a href="#place">日時・会場</a></li>
+    <li><a href="#who">参加資格</a></li>
+    <li><a href="#cats">種目</a></li>
+    <li><a href="#rules">ルール</a></li>
+    <li><a href="#entry">エントリー</a></li>
+    <li><a href="#cancel">キャンセル</a></li>
+    <li><a href="#notes">注意事項</a></li>
+    <li><a href="#contact">問い合わせ</a></li>
+  </ul>
+</nav>
+
+<section class="frame" id="about">
+  <h2>大会について</h2>
+  <dl class="yk-dl">
+    <dt>主催</dt>
+    <dd>もあピックルボール（犬山本部・名古屋・岐阜支部）</dd>
+    <dt>協力</dt>
+    <dd><span class="tbd">決まり次第掲載</span></dd>
+    <dt>協賛</dt>
+    <dd><span class="tbd">決まり次第掲載</span></dd>
+    <dt>目的</dt>
+    <dd>ピックルボールを通じて、より多くの人と交流を深め、スポーツを楽しめる場の提供。関東、関西、九州の盛り上がりに負けない、定期開催イベントの立ち上げ。</dd>
+    <dt>対象</dt>
+    <dd>東海4県（愛知・岐阜・三重・静岡）のサークルで主に練習している方</dd>
+  </dl>
+</section>
+
+<section class="frame" id="place">
+  <h2>日時・会場</h2>
+  <dl class="yk-dl">
+    <dt>日時</dt>
+    <dd>2027年3月27日(土)　9:00〜21:00</dd>
+    <dt>会場</dt>
+    <dd>エナジーサポートアリーナ 犬山市体育館（アリーナ床コート8面）<br>〒484-0894 愛知県犬山市大字羽黒字竹ノ腰17-2</dd>
+  </dl>
+  <a class="btn sub yk-btn-sub" href="https://maps.app.goo.gl/BRMD3c6URZYe6NdE8" target="_blank" rel="noopener">地図を開く（Google マップ）</a>
+  <p class="yk-print-only">地図：https://maps.app.goo.gl/BRMD3c6URZYe6NdE8</p>
+</section>
+
+<section class="frame" id="who">
+  <h2>参加資格</h2>
+  <p>中学生以上〜90歳までの男女</p>
+  <ul class="yk-list">
+    <li>中学生は保護者同伴の上、参加できます。</li>
+    <li>小学生以下の方はエントリーできません。大会当日の学年で判断します。</li>
+    <li>3月の大会のため、この春に小学校を卒業する方（2014年4月2日以降に生まれた方）もエントリーできません。</li>
+  </ul>
+</section>
+
+<section class="frame" id="cats">
+  <h2>種目</h2>
+  <table class="yk-cats">
+    <thead><tr><th>カテゴリ</th><th>定員</th></tr></thead>
+    <tbody>
+      <tr><td>ミックスダブルス</td><td>16組</td></tr>
+      <tr><td>男子ダブルス（オープン）</td><td>24組</td></tr>
+      <tr><td>男子ダブルス（Age 40+）</td><td>16組</td></tr>
+      <tr><td>女子ダブルス（オープン）</td><td>8組</td></tr>
+      <tr><td>女子ダブルス（Age 40+）</td><td>8組</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><td>5カテゴリ</td><td>72組</td></tr>
+    </tfoot>
+  </table>
+  <ul class="yk-list">
+    <li>複数カテゴリへのエントリーはできません。</li>
+    <li>全カテゴリで、リーグ戦 → 決勝トーナメント／交流（コンソレ）トーナメントを行います。</li>
+    <li>年齢区分のあるカテゴリ（Age 40+）は、ペア2人とも大会当日に40歳以上であることが条件です。</li>
+    <li>リーグの組み分け（ドロー）は、DUPRをもとにしたシード、同じサークルの組がなるべく同じリーグにならない調整、抽選を組み合わせて、システムで作ります。</li>
+  </ul>
+</section>
+
+<section class="frame" id="rules">
+  <h2>ルール・表彰</h2>
+  <dl class="yk-dl">
+    <dt>ルール</dt>
+    <dd>日本ピックルボール協会ルールに準拠</dd>
+    <dt>試合</dt>
+    <dd>1ゲーム 15点マッチ（デュースなし・8点でコートチェンジ）<br>制限時間20分でラストボール（各試合の間に5分の入替時間）</dd>
+    <dt>リーグの順位</dt>
+    <dd>①勝敗数 ②総得点 ③得失点差 の順で決めます</dd>
+    <dt>表彰</dt>
+    <dd>各カテゴリ決勝の上位3組を表彰。各カテゴリ交流（コンソレ）の上位3組にも景品があります。</dd>
+  </dl>
+</section>
+
+<section class="frame" id="entry">
+  <h2>エントリー</h2>
+  <p>エントリーページから、ペアの代表者1人がお申し込みください（今回はテニスベアではありません）。</p>
+  <dl class="yk-dl">
+    <dt>受付開始</dt>
+    <dd>2027年2月6日(土) 21:00</dd>
+    <dt>締切</dt>
+    <dd>2027年3月13日(土) 21:00</dd>
+    <dt>定員</dt>
+    <dd>各カテゴリに記載のペア数（先着）。定員になり次第、キャンセル待ちになります。キャンセルが出たときは、キャンセル待ちの1番目の組が自動で繰り上がります。</dd>
+  </dl>
+  <a class="btn btn-2l disabled yk-entry yk-btn-sub" aria-disabled="true"><span>エントリーページへ</span><span class="btn-note">2/6(土) 21:00 から押せます</span></a>
+  <p class="yk-url yk-print-only">エントリーページ：<a href="./">moa-pickleball.github.io/taikai/</a></p>
+  <p class="yk-note">入力する項目や申し込み後の流れは、Q&amp;A <span class="tbd">準備中</span> をご覧ください。</p>
+</section>
+
+<section class="frame" id="cancel">
+  <h2>キャンセル・お知らせ</h2>
+  <dl class="yk-dl">
+    <dt>キャンセル</dt>
+    <dd>申し込み完了メールにある「確認・キャンセル用のリンク」から、ご自身でキャンセルできます。メンバー変更や、ドロー作成後のキャンセルは Q&amp;A をご覧ください。</dd>
+    <dt>大会からのお知らせ</dt>
+    <dd>確定した組の代表者へメールでお送りし、エントリーページにも載せます。</dd>
+  </dl>
+</section>
+
+<section class="frame" id="notes">
+  <h2>注意事項</h2>
+  <ul class="yk-list">
+    <li>ボールは Franklin X-26 インドア ライム を使用します。</li>
+    <li>競技中の怪我・事故等については応急処置のみ対応します。主催者・会場側は責任を負いません。</li>
+    <li>本大会はレクリエーション保険に加入していません。</li>
+  </ul>
+</section>
+
+<section class="frame" id="contact">
+  <h2>問い合わせ</h2>
+  <p><span class="nw">もあピックルボール名古屋支部</span>　<span class="nw">代表 小原直輝（こはらなおき）</span></p>
+  <p>メール：<a href="mailto:moa.pickleball@gmail.com">moa.pickleball@gmail.com</a></p>
+  <a class="btn sub yk-btn-sub" href="mailto:moa.pickleball@gmail.com">メールを送る</a>
+</section>
+
+<button type="button" class="btn link yk-print" onclick="window.print()" style="margin:0 auto">この要項を印刷・PDFにする</button>
+<p class="yk-foot">もあピックルボール</p>
+</div>
+
+<script>
+// エントリーボタン：受付開始（2027/2/6 21:00）までは押せない見た目にし、開始時刻を過ぎたら押せるボタンに切り替える。
+// 開いたままのページでも切り替わるよう、30秒ごとに時刻を見直す。開始日時を変えたら、ここも直す
+(function(){
+  var OPEN_AT=Date.parse('2027-02-06T21:00:00+09:00');
+  var btns=[].slice.call(document.querySelectorAll('.yk-entry'));
+  function check(){
+    if(Date.now()<OPEN_AT)return false;
+    btns.forEach(function(b){
+      b.setAttribute('href','./');
+      b.removeAttribute('aria-disabled');
+      b.classList.remove('disabled','btn-2l');
+      var n=b.querySelector('.btn-note');if(n)n.remove();
+    });
+    return true;
+  }
+  if(!check()){
+    var t=setInterval(function(){if(check())clearInterval(t);},30000);
+    // スマホは裏に回した画面のタイマーを止めるので、画面に戻ったときにもすぐ見直す
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&check())clearInterval(t);});
+    window.addEventListener('pageshow',function(){if(check())clearInterval(t);});
+  }
+})();
+// 目次：いま読んでいる項目のボタンを濃くし、目次の中でも見える位置まで寄せる
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.yk-toc a'));
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var byId={};links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a;});
+  var current=null;
+  function mark(id){
+    if(id===current)return;current=id;
+    links.forEach(function(a){a.removeAttribute('aria-current');});
+    var a=byId[id];if(!a)return;
+    a.setAttribute('aria-current','true');
+    var ul=a.parentNode.parentNode;
+    ul.scrollBy({left:a.getBoundingClientRect().left-ul.getBoundingClientRect().left-8,behavior:'smooth'});
+  }
+  var ids=Object.keys(byId),lastId=ids[ids.length-1],lockUntil=0;
+  // 最後の項目（問い合わせ）は短くて画面の上まで上がってこないので、一番下まで来たらそれを濃くする
+  function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;}
+  var io=new IntersectionObserver(function(es){
+    if(Date.now()<lockUntil)return;
+    if(atBottom()){mark(lastId);return;}
+    es.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});
+  },{rootMargin:'-80px 0px -60% 0px'});
+  ids.forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s);});
+  window.addEventListener('scroll',function(){if(Date.now()>=lockUntil&&atBottom())mark(lastId);},{passive:true});
+  // 目次を押したら、押した項目をすぐ濃くする（移動中に通りすぎる項目で上書きしない）
+  links.forEach(function(a){a.addEventListener('click',function(){lockUntil=Date.now()+1200;mark(a.getAttribute('href').slice(1));});});
+})();
+</script>
+</body>
+</html>
