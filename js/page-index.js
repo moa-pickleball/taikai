@@ -12,7 +12,21 @@
     var a = sendSummaryParts(cat, p1Name, p2Name);
     return a[0] + '／' + a[1] + '・' + a[2];
   }
-  root.IndexData = { sendSummaryText: sendSummaryText, sendSummaryParts: sendSummaryParts };
+  // 確約の先行受付リンク（index.html#k=合言葉）から合言葉を取り出す。無ければ ''
+  function priorityCodeFromHash(hash) {
+    var m = /(?:^#|&)k=([^&]*)/.exec(String(hash || ''));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1]).trim(); } catch (e) { return ''; }
+  }
+  // 確かめた結果 → 画面に出す言葉（使えるときは ''）
+  function priorityProblem(res) {
+    if (!res || res.ok !== true) return '先行受付リンクを確かめられませんでした。通信状況を確認して、ページを読み込み直してください。';
+    if (!res.valid) return 'この先行受付リンクは使えません。運営から届いたリンクをもう一度確かめてください。';
+    if (res.used) return 'この先行受付リンクは、すでに使われています（申し込み済みです）。申し込みの内容は、届いたメールで確かめられます。';
+    return '';
+  }
+  root.IndexData = { sendSummaryText: sendSummaryText, sendSummaryParts: sendSummaryParts,
+    priorityCodeFromHash: priorityCodeFromHash, priorityProblem: priorityProblem };
   if (!root.document) return;   // テスト用（node）
 
   var CFG = root.CONFIG || {};
@@ -31,6 +45,8 @@
   var lastAttempt = null;     // 通信が最後まで通らなかった送信（同じ内容なら requestId を使い回す）
   var api = null;
   var mine = null;            // この端末で申し込んだ内容（my-entries.js）。読めない端末・ファイルが無いときは null
+  var pri = null;             // 確約の先行受付リンクが使えるとき { code, name }（2026-12-05）。受付前のカテゴリも申し込める
+  var priMsg = '';            // リンクが使えなかったときの案内
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -62,10 +78,18 @@
     return api.getPublic().then(function (res) { res._t = [t0, Date.now()]; return res; });
   }
   // 受付の段階は、端末で計算する（公開情報は最大10秒キャッシュされるので、返ってきた phase は使わない）
-  function phaseOf(c) {
+  function realPhase(c) {
     var t = serverNow(), o = Date.parse(c.opensAt), x = Date.parse(c.closesAt);
     if (isNaN(o) || isNaN(x)) return 'closed';
     return t < o ? 'before' : t >= x ? 'closed' : 'open';
+  }
+  // 先行受付リンクで開いたときは、受付前のカテゴリも「受付中」として扱う（最後に通すかはサーバーが決める）
+  function phaseOf(c) {
+    var ph = realPhase(c);
+    return ph === 'before' && pri ? 'open' : ph;
+  }
+  function priActive() {
+    return !!pri && data.categories.some(function (c) { return realPhase(c) === 'before'; });
   }
   function isFull(c) { return c.remaining <= 0; }
 
@@ -128,6 +152,12 @@
       banner = '<div class="banner closed">受付は終了しました</div>';
       btn = function (id, cls) { return '<span class="btn disabled' + cls + '" id="' + id + '" aria-disabled="true">受付は終了しました</span>'; };
     }
+    if (priActive()) {
+      banner = '<div class="banner pri"><div class="pri-t"><span class="nw">エントリー権確約の方の</span><span class="nw">先行受付です</span></div>' +
+        '<div class="pri-n">' + esc(pri.name) + ' さん専用のリンク</div>' +
+        '<div class="pri-s">一般の受付開始より前に申し込めます。このリンクで申し込めるのは1組だけです。</div></div>';
+    }
+    if (priMsg) banner = banner.replace(/^(<div[^>]*>)/, '$1<div class="pri-ng">' + esc(priMsg) + '</div>');
     // 主ボタンは同じ作り方で2つ出す（2026-11-27 指示 T1）：スマホではバナーの直下（go-top）にも置き、カテゴリを全部スクロールしなくても押せるようにする。
     // PC（960px 以上）では上のボタンを隠し、右の列の下のボタン（go）だけ。受付前も押せないボタンを同じ位置に出し、開始と同時に位置がずれないようにする
     var btnTop = btn('go-top', ' btn-top'), btnMain = btn('go', ' btn-main');
@@ -196,7 +226,7 @@
     $('#form-sub').innerHTML = esc(t.name) + '　／　<span style="color:var(--ng)">必須</span>の項目は必ず入力してください';
     $('#fee-note').textContent = '参加費は' + yen(t.fee) + '／人です。当日、受付で現金でお支払いください。';
     var gone = prev && !s.open.some(function (c) { return c.id === prev; }) ? findCat(prev) : null;
-    sel.innerHTML = (gone ? '<option value="' + esc(gone.id) + '" disabled>' + esc(gone.name) + '（受付終了）</option>' : '') + s.open.map(function (c) {
+    sel.innerHTML = (gone ? '<option value="' + esc(gone.id) + '" disabled>' + esc(gone.name) + (realPhase(gone) === 'before' ? '（受付前）' : '（受付終了）') + '</option>' : '') + s.open.map(function (c) {
       return '<option value="' + esc(c.id) + '">' + esc(c.name) + '（' + esc(c.session) + '・' + (isFull(c) ? '満枠：キャンセル待ち' : '残り' + c.remaining + '組') + '）</option>';
     }).join('');
     if (prev) sel.value = prev;                 // 選んだカテゴリが終わっていても、勝手に別のカテゴリへ替えない
@@ -274,6 +304,7 @@
     var collected = collect(), errors = validate(collected);
     if (errors.length) { showErrors(errors); return; }
     var body = { action: 'submit', categoryId: collected.input.categoryId, p1: collected.input.p1, p2: collected.input.p2 };
+    if (priActive()) body.priorityCode = pri.code;
     var sig = JSON.stringify(body);
     // 通信が通らず終わった送信を、同じ内容でもう一度押したときは、同じ requestId で送る（二重に申し込まないため）
     body.requestId = lastAttempt && lastAttempt.sig === sig ? lastAttempt.id : newRequestId();
@@ -291,7 +322,14 @@
 
   function onResult(res, collected) {
     lastAttempt = null;
-    if (res && res.ok) { showDone(res, collected.input); return; }
+    if (res && res.ok) {
+      if (pri) { pri = null; priMsg = ''; renderEvent(); updateForm(); }   // リンクは1回だけ。大会ページはふつうの表示に戻す
+      showDone(res, collected.input); return;
+    }
+    if (res && (res.code === 'priorityUsed' || res.code === 'badPriority')) {
+      pri = null; priMsg = res.message || '';
+      renderEvent(); updateForm();
+    }
     if (res && res.code === 'invalid' && res.errors && res.errors.length) { showErrors(res.errors); return; }
     var msg = (res && res.message) || '送信できませんでした。入力内容はそのまま残っています。';
     $('#form-alert').textContent = msg + '（入力はそのまま残っています）';
@@ -425,7 +463,15 @@
       sleep: function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); },
       random: Math.random
     });
-    fetchPublic().then(function (res) {
+    var code = priorityCodeFromHash(root.location && root.location.hash);
+    var priCheck = code
+      ? api.getPriority(code).then(function (r) {
+          priMsg = priorityProblem(r);
+          if (!priMsg) pri = { code: code, name: r.name || '' };
+        }, function () { priMsg = priorityProblem(null); })
+      : Promise.resolve();
+    Promise.all([fetchPublic(), priCheck]).then(function (all) {
+      var res = all[0];
       if (!res || !res.ok) throw new Error('bad');
       apply(res);
       show('v-event');

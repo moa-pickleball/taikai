@@ -42,6 +42,12 @@ p{margin:8px 0}
 .banner.open{background:var(--ok-bg);color:var(--ok);font-weight:700}
 .banner.wait{background:var(--wait-bg);color:var(--wait);font-weight:700}
 .banner.closed{background:var(--gray-bg);color:var(--muted);font-weight:700}
+.banner.pri{background:#fdf0d5;color:#5c3d00;border:1px solid #f0d9a8}   /* 確約の先行受付（2026-12-05） */
+.banner .pri-t{font-weight:800;font-size:17px}
+.banner .pri-t .nw{display:inline-block}
+.banner .pri-n{font-weight:700;margin-top:4px}
+.banner .pri-s{font-size:14px;margin-top:6px}
+.banner .pri-ng{background:var(--ng-bg);color:var(--ng);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-weight:700;font-size:15px}
 /* 大会ページの見出し（D1）：右上に、ポスターと同じ傾きの斜めの帯3本と点を薄く敷く。文字は帯の手前で、地は白のまま（帯は右の端に寄せ、濃さも薄くして読みやすさを保つ） */
 .ev-hero{position:relative;margin:-20px -16px 0;padding:20px 16px 4px;border-radius:var(--radius-card) var(--radius-card) 0 0;overflow:hidden}
 .ev-hero>*{position:relative;z-index:1}
@@ -78,6 +84,7 @@ p{margin:8px 0}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}
 .chip.wait{background:var(--wait-bg);color:var(--wait)}
 .chip.gray{background:var(--gray-bg);color:var(--muted)}
+.chip.pri{background:#fdf0d5;color:#8a5a00}   /* 確約（先行受付リンク）の印 */
 /* 札のアイコン（D2）。文字の前に小さく、文字と同じ色 */
 .chip-i{display:inline-block;width:14px;height:14px;margin:0 4px 0 -2px;vertical-align:-2px;flex:none}
 .bar{height:8px;background:var(--gray-bg);border-radius:99px;margin-top:8px;overflow:hidden}
@@ -706,3 +713,7 @@ p.tp-next-sub{display:block}
   .rk-more,.rk-item.open .rk-more{transition:none}
   .rd-track{scroll-behavior:auto}
 }
+/* エントリーページの下：要項と Q&A へのリンク（2026-12-05） */
+.ix-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin:4px 16px 28px;font-size:15px}
+.ix-links a{color:var(--accent);font-weight:700;padding:8px 0}
+@media print{.ix-links{display:none}}

@@ -37,7 +37,12 @@
       return attempt();
     }
 
-    return { getPublic: getPublic, post: post };
+    // 確約の先行受付リンクの合言葉を確かめる（2026-12-05）。{ ok, valid, used, name }
+    function getPriority(code) {
+      return deps.fetch(deps.url + '?action=priority&k=' + encodeURIComponent(code), { method: 'GET' }).then(function (res) { return res.json(); });
+    }
+
+    return { getPublic: getPublic, post: post, getPriority: getPriority };
   }
 
   root.ApiClient = { create: create };

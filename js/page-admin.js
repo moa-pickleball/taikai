@@ -312,11 +312,16 @@
     return '<span class="chip ' + cls + '">' + esc(status) + '</span>';
   }
 
+  // 確約の先行受付リンクで入った申し込みの印（2026-12-05）。リンクの持ち主の名前を添える
+  function priChip(e) {
+    return e.priority ? ' <span class="chip pri" title="確約：' + esc(e.priority) + 'さんのリンク">確約</span>' : '';
+  }
+
   function rowHtml(e) {
     var L = root.AdminLogic, active = e.status === '確定' || e.status === 'キャンセル待ち';
     var c1 = e.p1.club || '', c2 = e.p2.club || '';
     var ops = '<button class="btn sub mini" type="button" data-op="detail" data-no="' + esc(e.no) + '">詳細・操作</button>';
-    return '<tr' + (active ? '' : ' class="cancelled"') + '><td>' + esc(e.no) + '</td><td>' + chip(e.status) + '</td><td>' + esc(e.position == null ? '-' : e.position) + '</td>' +
+    return '<tr' + (active ? '' : ' class="cancelled"') + '><td>' + esc(e.no) + '</td><td>' + chip(e.status) + priChip(e) + '</td><td>' + esc(e.position == null ? '-' : e.position) + '</td>' +
       '<td class="wrapok">' + esc(e.p1.name) + '</td><td class="wrapok">' + esc(e.p2.name) + '</td>' +
       '<td class="wrapok">' + esc(c1) + (c2 && c2 !== c1 ? ' / ' + esc(c2) : '') + '</td>' +
       '<td class="wrapok">' + esc(L.formatDupr(e.p1)) + ' / ' + esc(L.formatDupr(e.p2)) + '</td><td class="wrapok">' + esc(L.shortDate(e.createdAt)) + '</td><td>' + ops + '</td></tr>';
@@ -376,7 +381,8 @@
       ? '<div class="btn-row"><button class="btn danger" type="button" data-dop="cancel">キャンセル</button><button class="btn sub" type="button" data-dop="member">メンバー変更</button>' +
         (root.AdminLogic.provisionalSlots(e).length ? '<button class="btn sub" type="button" data-dop="prov">仮DUPR</button>' : '') + '</div>'
       : '<p class="muted">この申し込みは「' + esc(e.status) + '」のため、操作はできません。</p>';
-    var dlg = openDialog('<h2 id="dlg-t">受付番号 ' + esc(e.no) + '</h2><p>' + chip(e.status) + (e.position != null ? ' ' + esc(e.position) + '番目' : '') + '　' + esc(cat ? cat.name : '') + '　受付 ' + esc(root.AdminLogic.shortDate(e.createdAt)) + '</p>' +
+    var dlg = openDialog('<h2 id="dlg-t">受付番号 ' + esc(e.no) + '</h2><p>' + chip(e.status) + priChip(e) + (e.position != null ? ' ' + esc(e.position) + '番目' : '') + '　' + esc(cat ? cat.name : '') + '　受付 ' + esc(root.AdminLogic.shortDate(e.createdAt)) + '</p>' +
+      (e.priority ? '<p class="muted">確約の先行受付：' + esc(e.priority) + ' さんのリンクで申し込み（名前が代表かペアにあるか確かめてください）</p>' : '') +
       '<div class="fgrid">' + '<div>' + personBlock('代表', e.p1) + '</div><div>' + personBlock('ペア', e.p2) + '</div></div>' + ops +
       '<div class="btn-row"><button class="btn sub" type="button" id="dt-close">閉じる</button></div>', opener, true);
     $('#dt-close', dlg).addEventListener('click', function () { if (!sending) closeDialog(); });

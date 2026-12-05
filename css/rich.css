@@ -45,6 +45,7 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
 .banner.open{background:linear-gradient(180deg,#eef8f3,var(--ok-bg));border:1px solid #c9e3d6}
 .banner.wait{background:linear-gradient(180deg,#fdf6e7,var(--wait-bg));border:1px solid #f0e2c2}
 .banner.before,.banner.closed{background:linear-gradient(180deg,#f1f4f7,var(--gray-bg));border:1px solid #dbe3e9}
+.banner.pri{background:linear-gradient(180deg,#fff7e6,#fdf0d5);border:1px solid #f0d9a8}
 .banner .count{font-size:clamp(22px,6.2vw,30px);font-weight:800;letter-spacing:.02em;color:var(--brand)}
 
 /* --- ボタン：青のグラデーションで浮かせる（白い枠のボタン・文字だけのボタン・赤いボタン・押せないボタンはそのまま） --- */
