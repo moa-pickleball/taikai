@@ -16,6 +16,7 @@
 <title>東海地区交流大会 Vol.3｜大会要項</title>
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/welcome.css">
 <!-- 要項ページだけで使う見た目。style.css を上げ直さなくて済むよう、このファイルの中に置く -->
 <style>
 html{scroll-behavior:smooth}
@@ -389,5 +390,12 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
   links.forEach(function(a){a.addEventListener('click',function(){lockUntil=Date.now()+1200;mark(a.getAttribute('href').slice(1));});});
 })();
 </script>
+<script>
+// ようこそ画面（welcome.js）：2026-12-05 なおきさん「要項ページにつけて」。進み具合ページと同じもの。その日の最初の1回だけ出る（同じ日に進み具合ページで見ていれば出ない）
+// 読み上げ用の文字。要項ページは config.js を読まないので、ここに書く（中身は config.js の CONFIG.WELCOME と同じ。変えるときは両方）
+window.CONFIG = window.CONFIG || {};
+CONFIG.WELCOME = CONFIG.WELCOME || { by: 'Presented by もあピックルボール', kind: 'ピックルボール', name: '東海地区交流大会', vol: 'Vol.3', sub: 'INUYAMA OPEN', date: '2027年3月27日(土)', tag: ['東海から', '盛り上げる！'] };
+</script>
+<script src="js/welcome.js"></script>
 </body>
 </html>

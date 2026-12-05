@@ -1,0 +1,48 @@
+/* ようこそ画面（welcome.js）の見た目。進み具合ページ（tournament.html）と要項ページ（youkou.html）で、style.css のあとに読む */
+/* ======== ようこそ画面（welcome.js）：2026-11-26 なおきさんの案。Canva の告知（Vol.2 のコピーを Vol.3 に直したもの）を、背景・帯・文字の3枚の絵に分けて重ねる ======== */
+/* 帯と文字の絵（正方形）は、画面の幅と高さの短い方に合わせて真ん中に置く（文字が切れない）。
+   背景の絵だけは、画面いっぱいに広げる（縦長のスマホでは左右が少し切れるが、模様なので気にならない）。地の色は Canva と同じ流れ */
+.wl{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wl-on,.wl-on body{overflow:hidden}
+.wl-fill{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(135deg,#5de0e6 0%,#3fa6cf 45%,#2e73ab 100%)}
+.wl-stage{--s:min(100vw,100vh);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);transform:translate(-50%,-50%)}
+.wl-stage img{position:absolute;top:0;left:0;width:100%;height:100%;display:block;-webkit-user-select:none;user-select:none;pointer-events:none}
+/* 帯の絵（band.png）の外へ伸ばす分：Canva の 1080×1080 の中の位置（--k は1単位の長さ）。どちらも傾ける前の箱の中心のまわりに -22度回す。
+   白い帯は中心を変えずに長さを 6000 に。紺の帯は左へ 3000 伸ばし、右の端（斜めの切り口）は絵に任せる（.wl-dateL で画面の左半分だけに切る） */
+.wl-band{position:absolute;top:0;left:0;width:100%;height:100%;--k:calc(var(--s) / 1080)}
+.wl-band i{position:absolute;display:block;transform:rotate(-22deg)}
+.wl-dateL{position:absolute;top:0;left:0;width:100%;height:100%;clip-path:inset(-100vmax 50% -100vmax -100vmax)}
+.wl-band img{position:absolute;top:0;left:0;width:100%;height:100%}
+.wl-ribbon{left:calc(var(--k) * -2453.84);top:calc(var(--k) * 247.79);width:calc(var(--k) * 6000);height:calc(var(--k) * 608.63);background:#fff}
+.wl-dateband{left:calc(var(--k) * -3405.70);top:calc(var(--k) * 1495.12);width:calc(var(--k) * 4553.98);height:calc(var(--k) * 125.65);background:#006899}
+.wl-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:center/cover no-repeat}
+.wl-go{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);min-height:48px;padding:0 24px;border:0;border-radius:99px;
+  background:rgba(255,255,255,.95);color:#006899;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(10,40,70,.25);cursor:pointer}
+.wl-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* 3枚がそろうまでは出さない（wl-ready で動き始める） */
+.wl:not(.wl-ready) .wl-stage,.wl:not(.wl-ready) .wl-bg,.wl:not(.wl-ready) .wl-go{visibility:hidden}
+/* 出てくるとき（約1秒）：背景は少し大きい所から落ち着き、帯は左上から（帯と直角の向きに）、文字は右上から（帯の向きにそって）すべり込む。最後に「タップしてはじめる」がゆっくり明滅 */
+.wl-ready .wl-bg{animation:wl-settle .8s cubic-bezier(.2,.8,.2,1) backwards}
+.wl-ready .wl-band{animation:wl-in-band .65s cubic-bezier(.2,.8,.2,1) .12s backwards}
+.wl-ready .wl-text{animation:wl-in-text .7s cubic-bezier(.2,.8,.2,1) .3s backwards}
+.wl-ready .wl-go{animation:wl-fade .4s ease-out 1s backwards,wl-blink 2.4s ease-in-out 1.4s infinite}
+@keyframes wl-settle{from{opacity:0;transform:scale(1.08)}}
+@keyframes wl-in-band{from{opacity:0;transform:translate(-12%,-30%)}}
+@keyframes wl-in-text{from{opacity:0;transform:translate(23%,-9%)}}
+@keyframes wl-fade{from{opacity:0}}
+@keyframes wl-blink{50%{opacity:.55}}
+
+/* タップで入るとき：文字と青い背景の動きは welcome.js（行ごと・上下に割れる）。ここでは帯をその場で薄くし、最後に地の色を消す。
+   文字は動かしていなくても薄くなる（動きが使えないブラウザ向け）。帯は助走のあと（0.12秒後）から、地の色は0.45秒後から消えて、ページが見える */
+.wl-out{pointer-events:none}
+.wl-out .wl-band{animation:wl-gone .35s ease-out .12s forwards}
+.wl-out .wl-text,.wl-out .wl-go{animation:wl-gone .25s ease-out forwards}
+.wl-out .wl-fill{animation:wl-gone .35s ease-out .45s forwards}
+.wl-strip{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+@keyframes wl-gone{to{opacity:0}}
+
+/* 動きを減らす設定：出てくるときは動かさず、入るときは全体が薄くなって消えるだけ */
+.wl-still *{animation:none!important}
+.wl-still.wl-out{animation:wl-gone .25s ease-out forwards}
+.wl-still.wl-out .wl-fill{animation:wl-gone .25s ease-out forwards!important}
