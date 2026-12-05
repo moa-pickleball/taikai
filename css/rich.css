@@ -1,0 +1,93 @@
+/* リッチな見た目（2026-12-05 なおきさん「シンプルすぎる。細部までリッチで、立体感とデザイン性を」。要項ページの試作を「この方向でいい」）
+   エントリーページ（index.html）と申し込み内容の確認（my.html）で、style.css のあとに読む。管理画面と進み具合ページには効かない
+   いちばん目立たせるのは、大会名の紺の面（ポスターの斜めの帯とコートの線）。ほかは影・グラデーション・小さなアイコンで奥行きを足すだけ */
+:root{
+  --rx-deep:#0f1f31; --rx-sea:#2b7fa6; --rx-ice:#eaf5f9; --rx-ice2:#d9edf4;
+  --rx-shadow:0 1px 2px rgba(20,38,58,.06),0 12px 28px -14px rgba(20,38,58,.28);
+  --rx-shadow-hi:0 2px 4px rgba(20,38,58,.08),0 22px 44px -18px rgba(20,38,58,.42);
+  --rx-btn:linear-gradient(135deg,var(--accent) 0%,var(--rx-sea) 100%);
+}
+body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
+/* 上の紺の帯の飾りは、大会名の紺の面の方で出す */
+.site-head::before,.site-head::after{display:none}
+
+/* --- 箱：2重の影と、うっすら白い縁 --- */
+.wrap>.frame,#app>.frame{border:1px solid rgba(20,38,58,.05);box-shadow:var(--rx-shadow);background:linear-gradient(180deg,#fff 0%,#fff 60%,#fbfdfe 100%)}
+.frame h2:not(.pr-title)::before{width:5px;border-radius:2px;background:linear-gradient(180deg,var(--sky),var(--rx-sea))}
+
+/* --- 大会名の紺の面（箱の上の部分） --- */
+.ev-hero{color:#fff;padding-bottom:22px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 440' fill='none' stroke='%23fff' stroke-width='3' stroke-opacity='.13'%3E%3Crect x='4' y='4' width='192' height='432'/%3E%3Cpath d='M4 220h192M4 154h192M4 286h192M100 4v150M100 286v150'/%3E%3C/svg%3E") -60px 60%/240px auto no-repeat,
+    radial-gradient(90% 140% at 100% 0%,rgba(43,127,166,.5) 0%,rgba(43,127,166,0) 60%),
+    linear-gradient(165deg,var(--brand) 0%,#132a40 55%,var(--rx-deep) 100%)}
+.ev-hero::before{top:-20px;right:14%;width:64px;height:calc(100% + 40px);background:linear-gradient(180deg,var(--rx-sea),var(--accent));box-shadow:-10px 0 26px rgba(0,0,0,.25);transform:skewX(-28deg);opacity:1}
+.ev-hero::after{top:-20px;right:calc(14% - 34px);left:auto;width:22px;height:calc(100% + 40px);background:linear-gradient(180deg,#9fdbe8,var(--sky));transform:skewX(-28deg);opacity:.85;-webkit-mask:none;mask:none;border-radius:0}
+.ev-hero h1{font-size:clamp(24px,6.6vw,34px);line-height:1.3;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 16px rgba(0,0,0,.25);padding-right:64px}
+.ev-hero .muted{color:var(--sky);font-weight:700;font-size:14px}
+.ev-hero+.event-grid,.ev-hero+*{position:relative}
+
+/* --- 日時・会場・参加費：アイコンの小箱つきの浮いた札 --- */
+.meta{display:grid;gap:8px;margin:16px 0 0}
+.meta li{position:relative;margin:0;padding:10px 12px 10px 56px;min-height:52px;display:flex;align-items:center;border-radius:12px;font-weight:700;
+  background:linear-gradient(180deg,#f8fcfd 0%,var(--rx-ice) 100%);border:1px solid var(--rx-ice2);box-shadow:inset 0 1px 0 #fff}
+.meta li::before{content:"";position:absolute;left:10px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:11px;
+  box-shadow:0 6px 14px -6px rgba(30,90,128,.7),inset 0 1px 0 rgba(255,255,255,.3);
+  background:var(--rx-ic) center/20px no-repeat,linear-gradient(145deg,var(--rx-sea),var(--accent))}
+.meta .m-date{--rx-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.meta .m-venue{--rx-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
+.meta .m-fee{--rx-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l6 8 6-8M12 12v8M7.5 13h9M7.5 16.5h9'/%3E%3C/svg%3E")}
+
+/* --- お知らせ・この端末の申し込み・受付の帯 --- */
+.notices li{background:linear-gradient(180deg,#fdf6e7,var(--wait-bg));border:1px solid #f0e2c2;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 14px -10px rgba(125,78,0,.45);border-radius:12px}
+.my-entries{background:linear-gradient(180deg,#f3f8fc,var(--mine-bg));border:1px solid #d6e6f1;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(20,38,58,.35);border-radius:14px}
+.banner{border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px -10px rgba(20,38,58,.35)}
+.banner.open{background:linear-gradient(180deg,#eef8f3,var(--ok-bg));border:1px solid #c9e3d6}
+.banner.wait{background:linear-gradient(180deg,#fdf6e7,var(--wait-bg));border:1px solid #f0e2c2}
+.banner.before,.banner.closed{background:linear-gradient(180deg,#f1f4f7,var(--gray-bg));border:1px solid #dbe3e9}
+.banner .count{font-size:clamp(22px,6.2vw,30px);font-weight:800;letter-spacing:.02em;color:var(--brand)}
+
+/* --- ボタン：青のグラデーションで浮かせる（白い枠のボタン・文字だけのボタン・赤いボタン・押せないボタンはそのまま） --- */
+.btn:not(.sub):not(.link):not(.danger):not(.disabled):not(:disabled):not([style*="background"]){border-radius:14px;background:var(--rx-btn);
+  box-shadow:0 12px 24px -10px rgba(30,90,128,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn:not(.sub):not(.link):not(.danger):not(.disabled):not(:disabled):not([style*="background"]):hover{background:linear-gradient(135deg,var(--accent-d) 0%,var(--accent) 100%)}
+.btn.sub{border-radius:14px;background:linear-gradient(180deg,#fff,#f5f9fb);box-shadow:0 6px 14px -8px rgba(20,38,58,.35)}
+.btn.danger,.btn[style*="background"]{border-radius:14px;box-shadow:0 10px 20px -10px rgba(163,48,42,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.disabled,.btn:disabled{border-radius:14px;background:linear-gradient(180deg,#f1f4f7,#e4eaef);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,38,58,.1)}
+
+/* --- カテゴリの札：浮かせて、残りの棒をグラデーションに --- */
+.cat{border:1px solid rgba(20,38,58,.06);border-radius:14px;background:linear-gradient(180deg,#fff,#fafcfd);box-shadow:0 1px 2px rgba(20,38,58,.05),0 8px 18px -12px rgba(20,38,58,.3)}
+.cat-name{font-size:17px}
+.bar{height:10px;background:#e7edf2;box-shadow:inset 0 1px 2px rgba(20,38,58,.12)}
+.bar i{border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--rx-sea) 70%,var(--sky))}
+.bar i.full{background:linear-gradient(90deg,#9a6a1f,var(--wait-bar))}
+.chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(20,38,58,.08)}
+
+/* --- 入力欄：くぼませて、選んでいるときは青く光らせる --- */
+input,select,textarea{border-color:#c3cfd8;box-shadow:inset 0 1px 2px rgba(20,38,58,.08);background:linear-gradient(180deg,#fbfdfe,#fff)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(59,149,173,.25),inset 0 1px 2px rgba(20,38,58,.06)}
+input.invalid,select.invalid,textarea.invalid{box-shadow:0 0 0 3px rgba(163,48,42,.15)}
+
+/* --- フォームのまとまり（代表者・ペア）：うっすら色のついた箱と、青い札の見出し --- */
+fieldset{border:1px solid var(--rx-ice2);border-radius:16px;padding:6px 14px 16px;background:linear-gradient(180deg,#f6fbfd 0,#fff 140px);box-shadow:inset 0 1px 0 #fff,0 8px 18px -14px rgba(20,38,58,.35)}
+legend{padding:3px 14px;border-radius:99px;font-size:15px;color:#fff;background:var(--rx-btn);box-shadow:0 6px 12px -6px rgba(30,90,128,.7)}
+.seg span{border:1px solid #c3cfd8;border-radius:12px;background:linear-gradient(180deg,#fff,#f5f8fa);box-shadow:0 2px 4px -2px rgba(20,38,58,.2),inset 0 1px 0 #fff}
+.seg input:checked+span{border-color:transparent;color:#fff;background:var(--rx-btn);box-shadow:0 8px 16px -8px rgba(30,90,128,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+
+/* --- 申し込み内容の確認：見出しを紺の札に、内容をうっすら色のついた箱に --- */
+#v-my h1{position:relative;overflow:hidden;margin:0 0 12px;padding:16px 18px;border-radius:14px;color:#fff;font-size:20px;
+  background:radial-gradient(90% 160% at 100% 0%,rgba(43,127,166,.55) 0%,rgba(43,127,166,0) 60%),linear-gradient(165deg,var(--brand) 0%,var(--rx-deep) 100%);
+  box-shadow:0 12px 24px -14px rgba(15,31,49,.7)}
+#v-my h1::after{content:"";position:absolute;top:-10px;bottom:-10px;right:28px;width:30px;background:linear-gradient(180deg,var(--rx-sea),var(--accent));transform:skewX(-28deg);box-shadow:16px 0 0 -6px rgba(127,204,221,.8)}
+dl.sum{padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,#f8fcfd,var(--rx-ice));border:1px solid var(--rx-ice2);box-shadow:inset 0 1px 0 #fff}
+
+/* --- 確認の窓 --- */
+.dialog{border-radius:18px;box-shadow:var(--rx-shadow-hi)}
+.overlay{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+@media print{
+  body{background:#fff}
+  .ev-hero{background:none;color:#000}
+  .ev-hero::before,.ev-hero::after{display:none}
+  .ev-hero h1{text-shadow:none}
+}

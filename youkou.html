@@ -79,22 +79,118 @@ html{scroll-behavior:smooth}
   .ev-hero::before,.ev-hero::after{display:none}
   a{color:#000}
 }
+
+/* ===== リッチな見た目（2026-12-05 なおきさん「シンプルすぎる。立体感とデザイン性を」）=====
+   いちばん目立たせるのは先頭の紺の面（ポスターの斜めの帯と、コートの線）。ほかは影と小さなアイコンで奥行きを足すだけにする */
+:root{--yk-deep:#0f1f31;--yk-sea:#2b7fa6;--yk-ice:#eaf5f9;--yk-ice2:#d9edf4;
+  --yk-shadow:0 1px 2px rgba(20,38,58,.06),0 12px 28px -14px rgba(20,38,58,.28);
+  --yk-shadow-hi:0 2px 4px rgba(20,38,58,.08),0 22px 44px -18px rgba(20,38,58,.42)}
+body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
+/* 上の紺の帯は、すぐ下の紺の面とつなげる（帯の飾りは紺の面の方で出す） */
+.site-head{background:var(--brand)}
+.site-head::before,.site-head::after{display:none}
+
+/* --- 先頭の紺の面 --- */
+.yk-hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(43,127,166,.5) 0%,rgba(43,127,166,0) 60%),
+             linear-gradient(165deg,var(--brand) 0%,#132a40 55%,var(--yk-deep) 100%)}
+.yk-hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:30px 20px 92px}
+.yk-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.yk-band{position:absolute;top:-20%;bottom:-20%;transform:skewX(-28deg)}
+.yk-band.b1{right:8%;width:90px;background:linear-gradient(180deg,#2b7fa6 0%,#1e5a80 100%);box-shadow:-12px 0 30px rgba(0,0,0,.25)}
+.yk-band.b2{right:calc(8% - 46px);width:30px;background:linear-gradient(180deg,#9fdbe8 0%,#7fccdd 100%);opacity:.85}
+.yk-band.b3{right:calc(8% + 110px);width:3px;background:rgba(255,255,255,.35)}
+.yk-court{position:absolute;left:-40px;bottom:-30px;width:300px;height:auto;opacity:.12;transform:rotate(-28deg)}
+@media (min-width:960px){.yk-band.b1{right:calc(50% - 420px)}.yk-band.b2{right:calc(50% - 466px)}.yk-band.b3{right:calc(50% - 310px)}.yk-court{left:calc(50% - 640px)}}
+.yk-kicker{margin:0;font-size:14px;font-weight:700;color:var(--sky);letter-spacing:.04em}
+.yk-hero h1{margin:6px 0 0;font-size:clamp(36px,10vw,56px);line-height:1.12;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.yk-vol{display:inline-block;margin:0 0 8px;padding:2px 12px;border:1.5px solid rgba(127,204,221,.7);border-radius:99px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--sky);background:rgba(127,204,221,.08)}
+.yk-hero-date{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;font-weight:700}
+.yk-hero-date b{font-size:clamp(26px,7vw,34px);letter-spacing:.02em}
+.yk-hero-date span{font-size:15px;color:#cfe6ef}
+
+/* --- 概要の箱：紺の面に重ねて、浮いて見せる --- */
+.yk-summary.frame{position:relative;z-index:3;margin-top:-68px;padding:18px 16px 20px;box-shadow:var(--yk-shadow-hi);border:1px solid rgba(255,255,255,.7)}
+.yk-facts{margin-top:0}
+.yk-facts li{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:start;padding:12px;
+  background:linear-gradient(180deg,#f8fcfd 0%,var(--yk-ice) 100%);border:1px solid var(--yk-ice2);
+  box-shadow:inset 0 1px 0 #fff}
+.yk-facts .ic{grid-row:span 3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,var(--yk-sea),var(--accent));box-shadow:0 6px 14px -6px rgba(30,90,128,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.yk-facts .ic svg{width:22px;height:22px}
+.yk-facts .v{font-size:18px;line-height:1.4}
+
+/* --- エントリーボタン：押せるときは青のグラデーションで浮かせる。押せない間はすりガラス --- */
+.wrap .yk-entry.btn{border-radius:14px;min-height:56px;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--yk-sea) 100%);
+  box-shadow:0 12px 24px -10px rgba(30,90,128,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.wrap .yk-entry.btn:hover{background:linear-gradient(135deg,var(--accent-d) 0%,var(--accent) 100%)}
+.wrap .yk-entry.btn.disabled{background:linear-gradient(180deg,#f1f4f7,#e4eaef);color:var(--muted);
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,38,58,.1);border:1px solid #dbe3e9}
+.wrap .yk-entry.btn.disabled .btn-note{color:var(--text)}
+.wrap .btn.sub{border-radius:14px;background:linear-gradient(180deg,#fff,#f5f9fb);box-shadow:0 6px 14px -8px rgba(20,38,58,.35)}
+
+/* --- 目次：すりガラスで貼りつく。選ばれている項目は浮いた青 --- */
+.yk-toc{background:rgba(242,245,248,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid rgba(20,38,58,.07)}
+.yk-toc a{border-color:transparent;box-shadow:0 1px 2px rgba(20,38,58,.1),inset 0 0 0 1px rgba(20,38,58,.06)}
+.yk-toc a[aria-current="true"]{background:linear-gradient(135deg,var(--accent),var(--yk-sea));box-shadow:0 6px 14px -6px rgba(30,90,128,.8)}
+
+/* --- 各項目の箱 --- */
+.wrap>.frame{border:1px solid rgba(20,38,58,.05);box-shadow:var(--yk-shadow);
+  background:linear-gradient(180deg,#fff 0%,#fff 60%,#fbfdfe 100%)}
+.frame h2:not(.pr-title)::before{display:none}
+.frame>h2:first-child{display:flex;align-items:center;gap:12px;font-size:19px}
+.yk-ic{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--accent);
+  background:linear-gradient(145deg,#fff 0%,var(--yk-ice2) 100%);box-shadow:inset 0 1px 0 #fff,0 4px 10px -4px rgba(30,90,128,.35),inset 0 0 0 1px rgba(30,90,128,.08)}
+.yk-ic svg{width:20px;height:20px}
+.yk-dl dt{display:flex;align-items:center;gap:7px;font-size:14px}
+.yk-dl dt::before{content:"";width:5px;height:12px;border-radius:2px;background:linear-gradient(180deg,var(--sky),var(--yk-sea));transform:skewX(-20deg)}
+.yk-dl dd{padding-left:12px}
+.yk-list li::marker{color:var(--yk-sea)}
+
+/* 決まっていない印：斜めの縞（ポスターの帯と同じ傾き） */
+.tbd{background:repeating-linear-gradient(-28deg,#eef2f5 0 7px,#e3e9ee 7px 14px);border:1px solid #dbe3e9;color:var(--muted)}
+
+/* 種目の表：定員は数字を立たせ、合計は色のついた帯に */
+.yk-cats td:last-child{font-weight:800;color:var(--accent);font-size:16px}
+.yk-cats tbody tr td:first-child{position:relative;padding-left:16px}
+.yk-cats tbody tr td:first-child::before{content:"";position:absolute;left:2px;top:14px;bottom:14px;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--sky),var(--yk-sea))}
+.yk-cats tfoot td{background:var(--yk-ice);border-top:0}
+.yk-cats tfoot td:first-child{border-radius:10px 0 0 10px}
+.yk-cats tfoot td:last-child{border-radius:0 10px 10px 0}
+
+.yk-foot{line-height:1.8}
+@media print{
+  body{background:#fff}
+  .yk-hero{background:none;color:#000}
+  .yk-deco{display:none}
+  .yk-hero-in{padding:0 0 12px}
+  .yk-hero h1{text-shadow:none}
+  .yk-kicker,.yk-vol,.yk-hero-date span{color:#000;border-color:#000}
+  .yk-summary.frame{margin-top:0}
+  .yk-facts .ic,.yk-ic{display:none}
+  .yk-facts li{display:block}
+}
 </style>
 </head>
 <body>
 <header class="site-head"><div class="site-head-in"><span class="site-brand">もあピックルボール</span><span class="site-name">大会要項</span></div></header>
+<section class="yk-hero">
+  <div class="yk-deco" aria-hidden="true"><span class="yk-band b1"></span><span class="yk-band b2"></span><span class="yk-band b3"></span><svg class="yk-court" viewBox="0 0 200 440" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="4" y="4" width="192" height="432"/><line x1="4" y1="220" x2="196" y2="220"/><line x1="4" y1="154" x2="196" y2="154"/><line x1="4" y1="286" x2="196" y2="286"/><line x1="100" y1="4" x2="100" y2="154"/><line x1="100" y1="286" x2="100" y2="436"/></svg></div>
+  <div class="yk-hero-in">
+    <p class="yk-kicker">ピックルボール 東海地区交流大会</p>
+    <h1><span class="yk-vol">Vol.3</span><br>犬山オープン</h1>
+    <p class="yk-hero-date"><b>2027.3.27</b><span>土曜日　犬山市体育館</span></p>
+  </div>
+</section>
 <div class="wrap">
 
-<section class="frame">
-  <div class="ev-hero">
-    <p class="muted" style="margin:0">ピックルボール 東海地区交流大会</p>
-    <h1>Vol.3 犬山オープン</h1>
-  </div>
+<section class="frame yk-summary">
   <ul class="yk-facts">
-    <li><span class="k">日時</span><span class="v">2027年3月27日(土)</span><span class="s">9:00〜21:00</span></li>
-    <li><span class="k">会場</span><span class="v">エナジーサポートアリーナ</span><span class="s">犬山市体育館</span></li>
-    <li><span class="k">参加費</span><span class="v">2,000円 / 人</span><span class="s">当日受付で現金</span></li>
-    <li><span class="k">エントリー</span><span class="v">2/6(土) 21:00 〜 3/13(土) 21:00</span><span class="s">先着順。定員になり次第キャンセル待ち</span></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="k">日時</span><span class="v">2027年3月27日(土)</span><span class="s">9:00〜21:00</span></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="k">会場</span><span class="v">エナジーサポートアリーナ</span><span class="s">犬山市体育館</span></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8M12 12v8M7.5 13h9M7.5 16.5h9"/></svg></span><span class="k">参加費</span><span class="v">2,000円 / 人</span><span class="s">当日受付で現金</span></li>
+    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="k">エントリー</span><span class="v">2/6(土) 21:00 〜 3/13(土) 21:00</span><span class="s">先着順。定員になり次第キャンセル待ち</span></li>
   </ul>
   <a class="btn btn-2l disabled yk-entry" aria-disabled="true" style="margin-top:16px"><span>エントリーページへ</span><span class="btn-note">2/6(土) 21:00 から押せます</span></a>
   <p class="yk-url yk-print-only">エントリーページ：<a href="./">moa-pickleball.github.io/taikai/</a></p>
@@ -115,7 +211,7 @@ html{scroll-behavior:smooth}
 </nav>
 
 <section class="frame" id="about">
-  <h2>大会について</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>大会について</h2>
   <dl class="yk-dl">
     <dt>主催</dt>
     <dd>もあピックルボール（犬山本部・名古屋・岐阜支部）</dd>
@@ -131,7 +227,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="place">
-  <h2>日時・会場</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>日時・会場</h2>
   <dl class="yk-dl">
     <dt>日時</dt>
     <dd>2027年3月27日(土)　9:00〜21:00</dd>
@@ -147,7 +243,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="who">
-  <h2>参加資格</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.6 14.6c2.6.2 4.4 2.1 4.4 4.9"/></svg></span>参加資格</h2>
   <p>中学生以上〜90歳までの男女</p>
   <ul class="yk-list">
     <li>中学生は保護者同伴の上、参加できます。</li>
@@ -157,7 +253,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="cats">
-  <h2>種目</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>種目</h2>
   <table class="yk-cats">
     <thead><tr><th>カテゴリ</th><th>定員</th></tr></thead>
     <tbody>
@@ -181,7 +277,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="rules">
-  <h2>ルール・表彰</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 3.6M16 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v4M8.5 20h7"/></svg></span>ルール・表彰</h2>
   <dl class="yk-dl">
     <dt>ルール</dt>
     <dd>日本ピックルボール協会ルールに準拠</dd>
@@ -195,7 +291,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="entry">
-  <h2>エントリー</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>エントリー</h2>
   <p>エントリーページから、ペアの代表者1人がお申し込みください（今回はテニスベアではありません）。</p>
   <dl class="yk-dl">
     <dt>受付開始</dt>
@@ -213,7 +309,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="cancel">
-  <h2>キャンセル・お知らせ</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span>キャンセル・お知らせ</h2>
   <dl class="yk-dl">
     <dt>キャンセル</dt>
     <dd>申し込み完了メールにある「確認・キャンセル用のリンク」から、ご自身でキャンセルできます。メンバー変更や、ドロー作成後のキャンセルは Q&amp;A <span class="tbd">準備中</span> をご覧ください。</dd>
@@ -223,7 +319,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="notes">
-  <h2>注意事項</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span>注意事項</h2>
   <ul class="yk-list">
     <li>ボールは Franklin X-26 インドア ライム を使用します。</li>
     <li>競技中の怪我・事故等については応急処置のみ対応します。主催者・会場側は責任を負いません。</li>
@@ -232,7 +328,7 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="frame" id="contact">
-  <h2>問い合わせ</h2>
+  <h2><span class="yk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.3l8.2 6.2 8.2-6.2"/></svg></span>問い合わせ</h2>
   <p><span class="nw">もあピックルボール名古屋支部</span>　<span class="nw">代表 小原直輝（こはらなおき）</span></p>
   <p>メール：<a href="mailto:moa.pickleball@gmail.com">moa.pickleball@gmail.com</a></p>
   <a class="btn sub yk-btn-sub" href="mailto:moa.pickleball@gmail.com">メールを送る</a>

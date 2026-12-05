@@ -142,9 +142,9 @@
     $('#event-body').innerHTML =
       // 大会名の見出しに、ポスター（ようこそ画面）の斜めの帯と点を薄く敷く（2026-11-27 指示 D1。飾りはここ1か所だけ。CSS だけで、絵は読み込まない）
       '<div class="ev-hero"><h1>' + esc(t.name) + '</h1><p class="muted">主催：' + esc(CFG.ORGANIZER || '') + '</p></div>' +
-      '<div class="event-grid"><ul class="meta"><li>日時：' + esc(dateText(t.date)) + '</li>' +
-      (t.venue ? '<li>会場：' + esc(t.venue) + '</li>' : '') +
-      '<li>参加費：' + yen(t.fee) + '／組（当日、現金でお支払いください）</li></ul>' +
+      '<div class="event-grid"><ul class="meta"><li class="m-date">日時：' + esc(dateText(t.date)) + '</li>' +
+      (t.venue ? '<li class="m-venue">会場：' + esc(t.venue) + '</li>' : '') +
+      '<li class="m-fee">参加費：' + yen(t.fee) + '／人（当日、現金でお支払いください）</li></ul>' +
       notices + mineHtml() + banner + btnTop + '<div class="cats"><h2>カテゴリと' + (s.open.length ? '残り枠' : '定員') + '</h2>' + cats + '</div>' + note + btnMain + '</div>';
     [].forEach.call(doc.querySelectorAll('#event-body .js-go'), function (go) { go.addEventListener('click', showForm); });
     lastPhases = phasesSig();
@@ -194,7 +194,7 @@
   function updateForm() {
     var t = data.tournament, sel = $('#cat'), prev = sel.value, s = summary();
     $('#form-sub').innerHTML = esc(t.name) + '　／　<span style="color:var(--ng)">必須</span>の項目は必ず入力してください';
-    $('#fee-note').textContent = '参加費は' + yen(t.fee) + '／組です。当日、受付で現金でお支払いください。';
+    $('#fee-note').textContent = '参加費は' + yen(t.fee) + '／人です。当日、受付で現金でお支払いください。';
     var gone = prev && !s.open.some(function (c) { return c.id === prev; }) ? findCat(prev) : null;
     sel.innerHTML = (gone ? '<option value="' + esc(gone.id) + '" disabled>' + esc(gone.name) + '（受付終了）</option>' : '') + s.open.map(function (c) {
       return '<option value="' + esc(c.id) + '">' + esc(c.name) + '（' + esc(c.session) + '・' + (isFull(c) ? '満枠：キャンセル待ち' : '残り' + c.remaining + '組') + '）</option>';
@@ -314,7 +314,7 @@
       '<dl class="sum"><dt>カテゴリ</dt><dd>' + esc(cat ? cat.name + '（' + cat.session + '）' : '') + '</dd>' +
       '<dt>ペア</dt><dd>' + esc(input.p1.name) + ' ／ ' + esc(input.p2.name) + '</dd>' +
       (wait ? '<dt>状態</dt><dd><span class="chip wait">' + icon('queue') + 'キャンセル待ち</span></dd>'
-            : '<dt>参加費</dt><dd>' + yen(data.tournament.fee) + '／組（当日、現金）</dd>') + '</dl>' +
+            : '<dt>参加費</dt><dd>' + yen(data.tournament.fee) + '／人（当日、現金）</dd>') + '</dl>' +
       // 送り先を出し、打ち間違いにその場で気づけるようにする（T3）。入力されたものをそのまま出す
       (input.p1.email ? '<p class="mail-to">お知らせは <b>' + esc(input.p1.email) + '</b> に送ります。</p>' : '') +
       (wait ? '<p>空きが出たら、順番に自動で「確定」になり、メールでお知らせします。まだ確定ではないのでご注意ください。</p>' : '') +
