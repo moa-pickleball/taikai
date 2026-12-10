@@ -111,9 +111,10 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
 .yk-kicker{margin:0;font-size:14px;font-weight:700;color:var(--sky);letter-spacing:.04em}
 .yk-hero h1{margin:6px 0 0;font-size:clamp(36px,10vw,56px);line-height:1.12;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .yk-vol{display:inline-block;margin:0 0 8px;padding:2px 12px;border:1.5px solid rgba(127,204,221,.7);border-radius:99px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--sky);background:rgba(127,204,221,.08)}
-.yk-hero-date{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;font-weight:700}
-.yk-hero-date b{font-size:clamp(26px,7vw,34px);letter-spacing:.02em}
+.yk-hero-date{margin:14px 0 0;display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;font-weight:700}
+.yk-hero-date b{font-size:clamp(26px,7vw,34px);letter-spacing:.02em;white-space:nowrap}
 .yk-hero-date span{font-size:15px;color:#cfe6ef}
+.yk-hero-date .yk-hero-venue{flex-basis:100%}
 
 /* --- 概要の箱：紺の面に重ねて、浮いて見せる --- */
 .yk-summary.frame{position:relative;z-index:3;margin-top:-68px;padding:18px 16px 20px;box-shadow:var(--yk-shadow-hi);border:1px solid rgba(255,255,255,.7)}
@@ -200,8 +201,8 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
   <div class="yk-deco" aria-hidden="true"><span class="yk-band b1"></span><span class="yk-band b2"></span><span class="yk-band b3"></span><svg class="yk-court" viewBox="0 0 200 440" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="4" y="4" width="192" height="432"/><line x1="4" y1="220" x2="196" y2="220"/><line x1="4" y1="154" x2="196" y2="154"/><line x1="4" y1="286" x2="196" y2="286"/><line x1="100" y1="4" x2="100" y2="154"/><line x1="100" y1="286" x2="100" y2="436"/></svg></div>
   <div class="yk-hero-in">
     <p class="yk-kicker">ピックルボール 東海地区交流大会</p>
-    <h1><span class="yk-vol">Vol.3</span><br>犬山オープン</h1>
-    <p class="yk-hero-date"><b>2027.3.27</b><span>土曜日　犬山市体育館</span></p>
+    <h1><span class="yk-vol">Vol.3</span><br><span class="nw">INUYAMA OPEN</span></h1>
+    <p class="yk-hero-date"><b>2027.3.27</b><span>土曜日</span><span class="yk-hero-venue">エナジーサポートアリーナ</span></p>
   </div>
 </section>
 <div class="wrap">
