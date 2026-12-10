@@ -717,3 +717,30 @@ p.tp-next-sub{display:block}
 .ix-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin:4px 16px 28px;font-size:15px}
 .ix-links a{color:var(--accent);font-weight:700;padding:8px 0}
 @media print{.ix-links{display:none}}
+
+/* ---- 大会の見出し（紺の面）：要項とエントリーページで共通（2026-12-11 なおきさん「見出しはシステム全体でそろえる」） ---- */
+.yk-hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(90% 120% at 100% 0%,rgba(43,127,166,.5) 0%,rgba(43,127,166,0) 60%),
+             linear-gradient(165deg,var(--brand) 0%,#132a40 55%,#0f1f31 100%)}
+.yk-hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:30px 20px 92px}
+.yk-deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.yk-band{position:absolute;top:-20%;bottom:-20%;transform:skewX(-28deg)}
+.yk-band.b1{right:8%;width:90px;background:linear-gradient(180deg,#2b7fa6 0%,#1e5a80 100%);box-shadow:-12px 0 30px rgba(0,0,0,.25)}
+.yk-band.b2{right:calc(8% - 46px);width:30px;background:linear-gradient(180deg,#9fdbe8 0%,#7fccdd 100%);opacity:.85}
+.yk-band.b3{right:calc(8% + 110px);width:3px;background:rgba(255,255,255,.35)}
+.yk-court{position:absolute;left:-40px;bottom:-30px;width:300px;height:auto;opacity:.12;transform:rotate(-28deg)}
+@media (min-width:960px){.yk-band.b1{right:calc(50% - 420px)}.yk-band.b2{right:calc(50% - 466px)}.yk-band.b3{right:calc(50% - 310px)}.yk-court{left:calc(50% - 640px)}}
+.yk-kicker{margin:0;font-size:14px;font-weight:700;color:var(--sky);letter-spacing:.04em}
+.yk-hero h1{margin:6px 0 0;font-size:clamp(36px,10vw,56px);line-height:1.12;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.yk-vol{display:inline-block;margin:0 0 8px;padding:2px 12px;border:1.5px solid rgba(127,204,221,.7);border-radius:99px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--sky);background:rgba(127,204,221,.08)}
+.yk-hero-date{margin:14px 0 0;display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;font-weight:700}
+.yk-hero-date b{font-size:clamp(26px,7vw,34px);letter-spacing:.02em;white-space:nowrap}
+.yk-hero-date span{font-size:15px;color:#cfe6ef}
+.yk-hero-date .yk-hero-venue{flex-basis:100%}
+
+.yk-hero .nw{white-space:nowrap}
+/* 見出しの下の最初の箱は、紺の面に重ねて浮かせる */
+.yk-hero+.wrap>.frame:first-child{position:relative;z-index:3;margin-top:-68px}
+/* エントリーページ：上の帯の飾りは紺の面の方で出す。PCでは本文の幅（1200px）に合わせる */
+body.ix-hero .site-head::before,body.ix-hero .site-head::after{display:none}
+@media (min-width:960px){body.ix-hero .yk-hero-in{max-width:1200px;padding-left:32px;padding-right:32px}}
