@@ -55,6 +55,11 @@ html{scroll-behavior:smooth}
 .yk-cats td:last-child,.yk-cats th:last-child{text-align:right;white-space:nowrap}
 .yk-cats tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--line)}
 .yk-btn-sub{margin-top:10px}
+/* 当日の流れ：時刻と内容の2列（style.css の管理画面用の表を打ち消す） */
+.yk-flow{width:100%;min-width:0;border-collapse:collapse;margin:8px 0 12px;font-size:15px;background:none}
+.yk-flow caption{text-align:left;font-weight:700;padding:0 0 4px}
+.yk-flow th,.yk-flow td{text-align:left;padding:7px 8px 7px 0;border:0;border-bottom:1px solid var(--line-soft);background:none;vertical-align:top;white-space:normal;color:var(--text);font-size:15px}
+.yk-flow th{width:9.5em;white-space:nowrap;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 /* 印刷したときだけ出す、エントリーページの URL（印刷ではボタンを出さないため） */
 .yk-url{font-size:14px;color:var(--muted);text-align:center;margin:6px 0 0}
 .yk-url a{color:var(--accent);white-space:nowrap}
@@ -250,8 +255,25 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
     <dd>2027年3月27日(土)　9:00〜21:00</dd>
     <dt>会場</dt>
     <dd>エナジーサポートアリーナ 犬山市体育館（アリーナ床コート8面）<br>〒484-0894 愛知県犬山市大字羽黒字竹ノ腰17-2</dd>
-    <dt>当日の流れ（カテゴリごとの受付時刻）</dt>
-    <dd><span class="tbd">決まり次第掲載</span></dd>
+    <dt>当日の流れ</dt>
+    <dd>
+      <table class="yk-flow">
+        <caption>ミックスダブルス（午前）</caption>
+        <tr><th scope="row">8:30〜9:00</th><td>受付</td></tr>
+        <tr><th scope="row">9:00〜9:15</th><td>練習</td></tr>
+        <tr><th scope="row">9:15〜</th><td>開会式</td></tr>
+        <tr><th scope="row">9:30〜12:00ごろ</th><td>試合</td></tr>
+        <tr><th scope="row">12:05〜</th><td>表彰式・集合写真</td></tr>
+      </table>
+      <table class="yk-flow">
+        <caption>男子・女子ダブルス（午後）</caption>
+        <tr><th scope="row">11:30〜12:00</th><td>受付</td></tr>
+        <tr><th scope="row">12:30〜13:00</th><td>練習</td></tr>
+        <tr><th scope="row">13:00〜20:30ごろ</th><td>試合</td></tr>
+        <tr><th scope="row">20:30〜</th><td>表彰式・閉会式</td></tr>
+      </table>
+      <p class="yk-note">時刻は予定です。当日の進行で前後することがあります。</p>
+    </dd>
     <dt>駐車場・アクセス</dt>
     <dd><span class="tbd">決まり次第掲載</span></dd>
   </dl>
@@ -385,7 +407,7 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
 </section>
 
 <button type="button" class="btn link yk-print" onclick="window.print()" style="margin:0 auto">この要項を印刷・PDFにする</button>
-<p class="yk-foot">もあピックルボール<br>最終更新：2026年12月5日</p>
+<p class="yk-foot">もあピックルボール<br>最終更新：2026年12月10日</p>
 </div>
 
 <script>
