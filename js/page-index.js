@@ -170,8 +170,9 @@
     var cats = '';
     for (i = 0; i < data.categories.length; i++) cats += catHtml(data.categories[i]);
     $('#event-body').innerHTML =
+      // 見出しの大会名は CONFIG.HERO_NAME があればそれ（ロゴ表記の INUYAMA OPEN。2026-12-11）、無ければシートの大会名
       // 大会名の見出しに、ポスター（ようこそ画面）の斜めの帯と点を薄く敷く（2026-11-27 指示 D1。飾りはここ1か所だけ。CSS だけで、絵は読み込まない）
-      '<div class="ev-hero"><h1>' + esc(t.name) + '</h1><p class="muted">主催：' + esc(CFG.ORGANIZER || '') + '</p></div>' +
+      '<div class="ev-hero"><h1>' + esc(CFG.HERO_NAME || t.name) + '</h1><p class="muted">主催：' + esc(CFG.ORGANIZER || '') + '</p></div>' +
       '<div class="event-grid"><ul class="meta"><li class="m-date">日時：' + esc(dateText(t.date)) + '</li>' +
       (t.venue ? '<li class="m-venue">会場：' + esc(t.venue) + '</li>' : '') +
       '<li class="m-fee">参加費：' + yen(t.fee) + '／人（当日、現金でお支払いください）</li></ul>' +
