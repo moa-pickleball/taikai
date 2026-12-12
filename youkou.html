@@ -196,7 +196,7 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
     <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 8 6-8M12 12v8M7.5 13h9M7.5 16.5h9"/></svg></span><span class="k">参加費</span><span class="v">2,000円 / 人</span><span class="s">当日受付で現金</span></li>
     <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="k">エントリー</span><span class="v"><span class="nw">2027年2月6日(土) 21:00 〜</span><br><span class="nw">2027年3月13日(土) 21:00</span></span><span class="s">先着順（定員後はキャンセル待ち）</span></li>
   </ul>
-  <a class="btn btn-2l disabled yk-entry" aria-disabled="true" style="margin-top:16px"><span>エントリーページへ</span><span class="btn-note">2027年2月6日(土) 21:00 から押せます</span></a>
+  <a class="btn btn-2l yk-entry" href="./" style="margin-top:16px"><span>エントリーページへ</span><span class="btn-note">受付は 2027年2月6日(土) 21:00 から</span></a>
   <p class="yk-url yk-print-only">エントリーページ：<a href="./">moa-pickleball.github.io/taikai/</a></p>
 </section>
 
@@ -325,7 +325,7 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
     <dt>ドロー（組み分け）の発表日</dt>
     <dd>2027年3月20日(土)</dd>
   </dl>
-  <a class="btn btn-2l disabled yk-entry yk-btn-sub" aria-disabled="true"><span>エントリーページへ</span><span class="btn-note">2027年2月6日(土) 21:00 から押せます</span></a>
+  <a class="btn btn-2l yk-entry yk-btn-sub" href="./"><span>エントリーページへ</span><span class="btn-note">受付は 2027年2月6日(土) 21:00 から</span></a>
   <p class="yk-url yk-print-only">エントリーページ：<a href="./">moa-pickleball.github.io/taikai/</a></p>
   <p class="yk-note">入力項目・申し込み後の流れは <a href="#qa">Q&amp;A</a> へ</p>
 </section>
@@ -394,7 +394,8 @@ body{background:linear-gradient(180deg,#e9f1f6 0,#f2f5f8 520px,#f4f6f8 100%)}
 <script>
 // 印刷・PDF にするときは、Q&A の答えを全部開いておく
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.yk-q'),function(d){d.open=true;});});
-// エントリーボタン：受付開始（2027/2/6 21:00）までは押せない見た目にし、開始時刻を過ぎたら押せるボタンに切り替える。
+// エントリーボタン：いつでも押せる（2026-12-12 なおきさん。受付前もエントリーページでカウントダウンと定員が見られる）。
+// 受付開始（2027/2/6 21:00）までは「受付は〜から」の小さい文字を添え、開始時刻を過ぎたら消して1行のボタンにする。
 // 開いたままのページでも切り替わるよう、30秒ごとに時刻を見直す。開始日時を変えたら、ここも直す
 (function(){
   var OPEN_AT=Date.parse('2027-02-06T21:00:00+09:00');
@@ -402,9 +403,7 @@ window.addEventListener('beforeprint',function(){[].forEach.call(document.queryS
   function check(){
     if(Date.now()<OPEN_AT)return false;
     btns.forEach(function(b){
-      b.setAttribute('href','./');
-      b.removeAttribute('aria-disabled');
-      b.classList.remove('disabled','btn-2l');
+      b.classList.remove('btn-2l');
       var n=b.querySelector('.btn-note');if(n)n.remove();
     });
     return true;
