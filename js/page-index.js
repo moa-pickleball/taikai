@@ -353,11 +353,11 @@
       (wait ? '<dt>状態</dt><dd><span class="chip wait">' + icon('queue') + 'キャンセル待ち</span></dd>'
             : '<dt>参加費</dt><dd>' + yen(data.tournament.fee) + '／人（当日受付で現金）</dd>') + '</dl>' +
       // 送り先を出し、打ち間違いにその場で気づけるようにする（T3）。入力されたものをそのまま出す
-      (input.p1.email ? '<p class="mail-to">お知らせは <b>' + esc(input.p1.email) + '</b> に送ります。</p>' : '') +
+      (input.p1.email ? '<p class="mail-to">お知らせは <b>' + esc(input.p1.email) + '</b> に送ります。申し込みが集中した日は、メールが翌日になることがあります。</p>' : '') +
       (wait ? '<p>空きが出たら、順番に自動で「確定」になり、メールでお知らせします。まだ確定ではないのでご注意ください。</p>' : '') +
       '<h2>確認用リンク</h2><div class="linkbox"><input type="text" readonly id="my-link" aria-label="確認用リンク" value="' + esc(link) + '"><button class="btn sub" type="button" id="copy">リンクをコピー</button></div>' +
       '<p class="muted" id="copy-msg" role="status"></p>' +
-      '<div class="warn"><b>このリンクは保存してください。</b>' + (wait ? '順番の確認やキャンセルは、このリンクから行います。' : '申し込み内容の確認やキャンセルは、このリンクから行います。メールにも送りました。') + '</div>';
+      '<div class="warn"><b>このリンクは保存してください。</b>' + (wait ? '順番の確認やキャンセルは、このリンクから行います。' : '申し込み内容の確認やキャンセルは、このリンクから行います。メールでも送ります。') + '</div>';
     $('#copy').addEventListener('click', copyLink);
     show('v-done');
     root.scrollTo(0, 0);
